@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/*
+ * Weather Dashboard dark theme
+ * Uses slate tones with blue/cyan accents for a moody, atmospheric look.
+ */
+
+:root {
+  --color-weather-bg: #0b1120;
+  --color-card: #111827;
+  --color-card-hover: #1e293b;
+  --color-accent: #38bdf8;
+  --color-accent-warm: #f59e0b;
+  --color-rain: #60a5fa;
+  --color-uv-low: #22c55e;
+  --color-uv-moderate: #eab308;
+  --color-uv-high: #f97316;
+  --color-uv-extreme: #ef4444;
+}
+
+body {
+  background: var(--color-weather-bg);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glass-morphism card style */
+.weather-card {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.08);
+  border-radius: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.weather-card:hover {
+  border-color: rgba(56, 189, 248, 0.18);
+}
+
+/* Horizontal scroll without visible scrollbar */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Gradient text for temperature */
+.temp-gradient {
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtle glow behind the main temperature */
+.temp-glow {
+  text-shadow: 0 0 60px rgba(56, 189, 248, 0.3);
+}
+
+/* Sunrise/sunset arc path animation */
+@keyframes draw-arc {
+  from {
+    stroke-dashoffset: 300;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sun-arc-animated {
+  animation: draw-arc 1.5s ease-out forwards;
+}
+
+/* Recharts overrides for dark theme */
+.recharts-cartesian-grid line {
+  stroke: #1e293b;
+}
+.recharts-text {
+  fill: #94a3b8;
+  font-size: 0.75rem;
+}
